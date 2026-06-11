@@ -83,7 +83,12 @@ const login = (req, res) => {
                     }
 
                     return res.status(200).json({
-                        message : "Login Successful"
+                        message : "Login Successful",
+                        user: {
+                            id: user.id,
+                            name: user.name,
+                            email: user.email
+                        }
                     });
                 }
             )

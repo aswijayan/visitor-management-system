@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Signup(){
+function Signup({ setPage }){
     const [name, setName] = useState("");
     const [dob, setDob] = useState("");
     const [email, setEmail] = useState("");
@@ -90,13 +90,15 @@ function Signup(){
                     Register
                 </button>
 
-                <h3>Form Data</h3>
-                <p>Name: {name}</p>
-                <p>DOB: {dob}</p>
-                <p>Email: {email}</p>
-                <p>Phone: {phone}</p>
-                <p>Password: {password}</p>
-                <p>Confirm Password: {confirmPassword}</p>
+                <p>
+                    Already have an account?
+                    <button type="button" onClick={() => setPage("login")}>
+                        Login
+                    </button>
+                </p>
+
+
+                
             </form>
         </div>
     );
