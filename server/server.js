@@ -5,6 +5,7 @@ dotenv.config();
 require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 
+const visitorRoutes = require("./routes/visitorRoutes");
 
 
 const app = express(); 
@@ -12,6 +13,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use("/api/visitors", visitorRoutes);
 
 app.get("/", (req,res)=>{
     res.send("Visitor Management Backend is Running");

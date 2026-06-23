@@ -1,16 +1,35 @@
 function Dashboard({ user, setUser, setPage }) {
-    const handleLogout=()=>{
+
+    const handleLogout = () => {
         setUser(null);
         setPage("login");
     };
-    return(
+
+    return (
         <div>
-            <h1> Welcome {user?.name} </h1>
-            <h3>Dashboard</h3>
+
+            <h1>Welcome {user?.name}</h1>
+
+            <button
+                onClick={() => setPage("addVisitor")}
+            >
+                Add Visitor
+            </button>
+
+            <button
+                onClick={() => setPage("viewVisitors")}
+            >
+                View Visitors
+            </button>
+
+            <br /><br />
+
             <button onClick={handleLogout}>
                 Logout
             </button>
+
         </div>
     );
 }
+
 export default Dashboard;

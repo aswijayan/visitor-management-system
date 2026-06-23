@@ -3,6 +3,8 @@ import { useState } from "react";
 import Signup from "./components/Signup";
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
+import AddVisitor from "./components/AddVisitor";
+import ViewVisitors from "./components/ViewVisitors";
 
 function App() {
   const [page, setPage] = useState("login");
@@ -10,11 +12,15 @@ function App() {
   return (
     <div>
       {page === "login" ? (
-        <Login setPage={setPage} setUser = {setUser}/>
+        <Login setPage={setPage} setUser={setUser} />
       ) : page === "signup" ? (
         <Signup setPage={setPage} />
+      ) : page === "dashboard" ? (
+        <Dashboard user={user} setUser={setUser} setPage={setPage} />
+      ) : page === "addVisitor" ? (
+        <AddVisitor setPage={setPage}/>
       ) : (
-        <Dashboard user={ user } setUser = {setUser} setPage={setPage}/>
+        <ViewVisitors setPage={setPage}/>
       )}
     </div>
   );
