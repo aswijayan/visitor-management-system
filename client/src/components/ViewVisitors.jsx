@@ -3,21 +3,19 @@ import { useState, useEffect } from "react";
 function ViewVisitors({ setPage }) {
   const [visitors, setVisitors] = useState([]);
   const fetchVisitors = async () => {
-      try {
-        const response = await fetch("http://localhost:5000/api/visitors");
+    try {
+      const response = await fetch("http://localhost:5000/api/visitors");
 
-        const data = await response.json();
+      const data = await response.json();
 
-        console.log(data);
+      console.log(data);
 
-        setVisitors(data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
+      setVisitors(data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
   useEffect(() => {
-    
-
     fetchVisitors();
   }, []);
 
@@ -46,6 +44,29 @@ function ViewVisitors({ setPage }) {
     await fetchVisitors();
   };
 
+  const deleteVisitor = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this visitor?",
+    );
+
+    if (!confirmDelete) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`http://localhost:5000/api/visitors/${id}`, {
+        method: "DELETE",
+      });
+
+      const data = await response.json();
+
+      alert(data.message);
+
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+    }
+  };
   return (
     <div>
       <h2>View Visitors</h2>
@@ -76,12 +97,24 @@ function ViewVisitors({ setPage }) {
               <td>{visitor.status}</td>
 
               <td>
-                <button onClick={()=>{
-                  updateStatus(visitor.id, "Approved")
-                }}>Approve</button>
-                <button onClick={()=>{
-                  updateStatus(visitor.id, "Rejected")
-                }}>Reject</button>
+                <button
+                  onClick={() => {
+                    updateStatus(visitor.id, "Approved");
+                  }}
+                >
+                  Approve
+                </button>
+                <button
+                  onClick={() => {
+                    updateStatus(visitor.id, "Rejected");
+                  }}
+                >
+                  Reject
+                </button>
+
+                <button onClick={() => deleteVisitor(visitor.id)}>
+                  Delete
+                </button>
               </td>
             </tr>
           ))}
