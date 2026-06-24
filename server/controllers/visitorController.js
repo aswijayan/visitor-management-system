@@ -95,7 +95,24 @@ const updateVisitorStatus = (req, res) => {
     );
 };
 
+const deleteVisitor = (req, res) => {
+    const id = req.params.id;
+    const query = `DELETE from visitors where id = ?`;
+
+    connection.query(
+        query, [id], (err, result) => {
+            if(err){
+                return res.status(500).json({
+                    message: "Failed to delete visitor"
+                });
+            }
+            return res.status(200).json({
+                message: "Visitor deleted successfully"
+            });
+        }
+    );
+};
 
 module.exports = {
-    addVisitor, getVisitors, updateVisitorStatus
+    addVisitor, getVisitors, updateVisitorStatus, deleteVisitor
 };
