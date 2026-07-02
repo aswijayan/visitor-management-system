@@ -1,10 +1,10 @@
 import { useState } from "react";
 
-import Signup from "./components/Signup";
-import Login from "./components/Login";
-import Dashboard from "./components/Dashboard";
-import AddVisitor from "./components/AddVisitor";
-import ViewVisitors from "./components/ViewVisitors";
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import AddVisitor from "./pages/AddVisitor";
+import ViewVisitors from "./pages/ViewVisitors";
 
 function App() {
   const [page, setPage] = useState("login");
